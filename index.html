@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadence for Cancer — Finding Endurance Together</title>
+<meta name="description" content="Endurance athletes racing to fund cancer research.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=Newsreader:opsz,wght@6..72,300;6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12233D; --deep:#0B1728; --plum:#512E7E; --lilac:#9674CA;
+  --paper:#F9F9F7; --ember:#E8A24C;
+  --disp:'Archivo',system-ui,sans-serif;
+  --serif:'Newsreader',Georgia,serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --gut:clamp(1.4rem,5vw,5rem);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--navy);font-family:var(--serif);
+  font-size:clamp(1rem,1.1vw,1.12rem);line-height:1.62;-webkit-font-smoothing:antialiased}
+::selection{background:var(--lilac);color:var(--deep)}
+a{color:inherit}
+img{max-width:100%}
+h1,h2{font-family:var(--disp);font-weight:800;line-height:1.03;letter-spacing:-.028em}
+h2{font-size:clamp(1.9rem,4.2vw,3.1rem)}
+h3{font-family:var(--disp);font-weight:600;font-size:1rem}
+.eyebrow{font-family:var(--mono);font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;opacity:.6}
+.measure{max-width:33em}
+.lede{font-weight:300;font-size:clamp(1.1rem,1.5vw,1.32rem);margin-top:1.5rem}
+
+/* header — mark hidden over hero, revealed on scroll */
+header{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;
+  align-items:center;justify-content:space-between;padding:1rem var(--gut);
+  transition:background .35s,backdrop-filter .35s,border-color .35s;
+  border-bottom:1px solid transparent}
+header.stuck{background:rgba(18,35,61,.94);backdrop-filter:blur(10px);
+  border-color:rgba(150,116,202,.22)}
+.mark{display:block;text-decoration:none;opacity:0;transform:translateY(-6px);
+  transition:opacity .35s,transform .35s;pointer-events:none}
+header.stuck .mark{opacity:1;transform:none;pointer-events:auto}
+.mark img{height:30px;width:auto;display:block}
+nav{display:flex;gap:1.5rem;margin-left:auto;font-family:var(--mono);
+  font-size:.67rem;letter-spacing:.15em;text-transform:uppercase}
+nav a{color:var(--paper);text-decoration:none;opacity:.72}
+nav a:hover{opacity:1}
+@media(max-width:860px){nav{display:none}}
+
+/* ===== brand hero ===== */
+.hero{background:var(--navy);min-height:100svh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:6rem var(--gut) 5rem;color:var(--paper);position:relative;overflow:hidden}
+.hero__bg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:min(760px,120vw);height:auto;opacity:.06;pointer-events:none;user-select:none}
+.hero__inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.hero__word{width:min(440px,86vw);height:auto;margin:1.6rem 0 0;
+  image-rendering:auto}
+.hero__sub{font-weight:300;font-size:clamp(1.08rem,1.6vw,1.4rem);
+  max-width:28ch;margin-top:2.2rem;opacity:.86}
+.cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2.4rem;justify-content:center}
+.btn{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;
+  padding:.95rem 1.5rem;text-decoration:none;display:inline-block;border:1px solid transparent}
+.btn--solid{background:var(--lilac);color:var(--deep)}
+.btn--solid:hover{background:var(--paper)}
+.btn--line{border-color:rgba(249,249,247,.4);color:var(--paper)}
+.btn--line:hover{border-color:var(--lilac);color:var(--lilac)}
+
+section{padding:clamp(4.5rem,9vw,8rem) var(--gut)}
+.dark{background:var(--navy);color:var(--paper)}
+.deep{background:var(--deep);color:var(--paper)}
+.center{text-align:center}
+.center .measure{margin:0 auto}
+.cta.left{justify-content:flex-start}
+
+/* photo bands */
+.band{position:relative;height:clamp(340px,50vw,640px);overflow:hidden;background:var(--deep)}
+.band img{width:100%;height:100%;object-fit:cover;display:block}
+.band--tall{height:auto;aspect-ratio:3/2;max-height:80svh}
+.band--quote::after{content:"";position:absolute;inset:0;background:rgba(11,23,40,.5)}
+.band__q{position:absolute;inset:0;z-index:2;display:flex;align-items:center;
+  justify-content:center;text-align:center;padding:2rem var(--gut)}
+.band__q p{font-family:var(--disp);font-weight:600;color:var(--paper);
+  font-size:clamp(1.5rem,3.6vw,2.8rem);line-height:1.18;letter-spacing:-.02em;max-width:18ch}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.5rem,1.4vw,1.1rem);
+  padding:clamp(4rem,8vw,7rem) var(--gut)}
+.gal figure{margin:0}
+.gal .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--deep)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal figcaption{font-family:var(--mono);font-size:.6rem;letter-spacing:.22em;
+  text-transform:uppercase;opacity:.5;margin-top:.8rem}
+@media(max-width:700px){
+  .gal{grid-template-columns:1fr 1fr}
+  .gal figure:last-child{grid-column:1 / -1}
+  .gal figure:last-child .ph{aspect-ratio:16/9}
+}
+
+/* large feature */
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.feature__img img{width:100%;height:auto;display:block}
+.feature__txt .lede:first-of-type{margin-top:1.6rem}
+@media(max-width:860px){.feature{grid-template-columns:1fr}}
+
+/* rhythm */
+.rhythm{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(2rem,7vw,5.5rem);
+  margin-top:3.2rem;border-top:1px solid rgba(249,249,247,.16);padding-top:2.2rem}
+.rhythm .n{display:block;font-family:var(--mono);font-size:clamp(1.5rem,2.6vw,2.1rem);color:var(--ember)}
+.rhythm .l{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;
+  text-transform:uppercase;opacity:.55;margin-top:.45rem}
+
+/* grids */
+.build{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2.6rem;margin-top:3.4rem}
+.build .k{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;opacity:.4;margin-bottom:.9rem}
+.build h3{margin-bottom:.6rem}
+.build p{font-weight:300;font-size:.97rem;opacity:.8}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2.4rem;margin-top:3.2rem}
+.step{border-top:2px solid var(--lilac);padding-top:1.3rem}
+.step .k{font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;opacity:.45;display:block;margin-bottom:.7rem}
+.step h3{margin-bottom:.5rem}
+.step p{font-weight:300;font-size:.96rem;opacity:.78}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2.2rem;margin-top:3rem}
+.facts h3{margin-bottom:.55rem;color:var(--ember)}
+.facts p{font-weight:300;font-size:.96rem;opacity:.82}
+
+/* fund flow */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:clamp(1.8rem,3.5vw,3rem);margin-top:3.4rem}
+.flow__i{position:relative;padding-top:1.4rem;border-top:1px solid rgba(18,35,61,.16)}
+.flow__i svg{width:38px;height:38px;display:block;margin-bottom:1.1rem}
+.flow__n{font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;opacity:.42;
+  display:block;margin-bottom:.55rem}
+.flow h3{margin-bottom:.5rem}
+.flow p{font-weight:300;font-size:.94rem;opacity:.78}
+.pledge{margin-top:3.6rem;border-left:3px solid var(--lilac);padding:.3rem 0 .3rem 1.6rem;max-width:44ch}
+.pledge p:last-child{font-family:var(--disp);font-weight:600;
+  font-size:clamp(1.05rem,1.6vw,1.28rem);line-height:1.35;letter-spacing:-.012em;margin-top:.7rem}
+.criteria{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2.4rem}
+.criteria span{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
+  border:1px solid rgba(18,35,61,.28);padding:.5rem .8rem}
+
+/* on-course callout */
+.oncourse{margin-top:3rem;border-left:3px solid var(--lilac);padding:.2rem 0 .2rem 1.6rem;max-width:42ch}
+.oncourse p:last-child{font-family:var(--disp);font-weight:600;font-size:clamp(1.1rem,1.7vw,1.35rem);
+  line-height:1.32;letter-spacing:-.015em;margin-top:.7rem}
+
+/* roster filters + tags */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2.4rem}
+.filters button{font-family:var(--mono);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;
+  background:transparent;border:1px solid rgba(18,35,61,.25);color:var(--navy);
+  padding:.5rem .85rem;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.filters button:hover{border-color:var(--plum)}
+.filters button[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:var(--paper)}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+.tag{font-family:var(--mono);font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;
+  border:1px solid var(--lilac);color:var(--plum);padding:.24rem .5rem}
+.ath__age{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;opacity:.45;margin-left:.6rem}
+
+/* roster */
+.roster{margin-top:2.8rem;border:1px solid rgba(18,35,61,.15);display:grid;gap:1px;background:rgba(18,35,61,.15)}
+.ath{background:var(--paper);padding:1.5rem clamp(1rem,2.2vw,1.9rem);
+  display:grid;grid-template-columns:auto 1fr auto;gap:1.3rem;align-items:center}
+.ath__no{font-family:var(--mono);font-size:.7rem;opacity:.4}
+.ath__nm{font-family:var(--disp);font-weight:600;font-size:1.08rem}
+.ath__mt{font-family:var(--mono);font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;opacity:.55;margin-top:.3rem}
+.ath__cd{text-align:right;font-family:var(--mono);white-space:nowrap}
+.ath__cd .v{display:block;font-size:1.5rem;font-weight:500;letter-spacing:-.02em;color:var(--plum)}
+.ath__cd .k{display:block;font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;opacity:.5;margin-top:.25rem}
+.ath--empty{background:var(--paper);opacity:.5}
+.ath--empty .ath__nm{font-weight:400}
+.ath--open{background:rgba(150,116,202,.07)}
+.ath--open .ath__nm{color:var(--plum)}
+.chip{font-family:var(--mono);font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;
+  border:1px solid var(--lilac);color:var(--plum);padding:.35rem .6rem;white-space:nowrap;text-decoration:none}
+@media(max-width:620px){
+  .ath{grid-template-columns:auto 1fr}
+  .ath__cd,.chip{grid-column:2;text-align:left}
+}
+
+/* join */
+.jform{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem;max-width:29rem}
+input[type=email]{flex:1 1 14rem;background:transparent;border:0;border-bottom:1px solid rgba(249,249,247,.38);
+  color:var(--paper);font-family:var(--mono);font-size:.88rem;padding:.8rem .2rem}
+input[type=email]::placeholder{color:rgba(249,249,247,.4)}
+input[type=email]:focus{outline:none;border-color:var(--lilac)}
+button.btn{cursor:pointer}
+.note{font-family:var(--mono);font-size:.66rem;opacity:.5;margin-top:.9rem}
+.divider{border-top:1px solid rgba(249,249,247,.16);margin-top:2.8rem;padding-top:2.2rem}
+
+footer{background:var(--deep);color:var(--paper);padding:3.2rem var(--gut) 3.4rem;
+  font-family:var(--mono);font-size:.68rem;line-height:1.85}
+footer .flogo{width:210px;height:auto;display:block;margin-bottom:2rem;opacity:.9}
+footer .dis{opacity:.55;max-width:54ch}
+footer .row{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;
+  margin-top:2rem;padding-top:1.6rem;border-top:1px solid rgba(249,249,247,.12);opacity:.45}
+
+.rv{opacity:0;transform:translateY(12px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}*{transition:none!important}}
+:focus-visible{outline:2px solid var(--lilac);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <a href="#top" class="mark"><img loading="lazy" decoding="async" src="images/logo.png" alt="Cadence for Cancer"></a>
+  <nav>
+    <a href="#why">Why</a><a href="#how">How it works</a>
+    <a href="#athletes">Athletes</a><a href="#money">Where money goes</a><a href="#flow">Impact</a><a href="#join">Join</a>
+  </nav>
+</header>
+
+<!-- ============ BRAND HERO ============ -->
+<div class="hero" id="top">
+  <img class="hero__bg" fetchpriority="high" src="images/icon-watermark.png" alt="" aria-hidden="true">
+  <div class="hero__inner">
+    <p class="eyebrow">Named 2012 · Rebuilt 2026</p>
+    <img class="hero__word" fetchpriority="high" src="images/wordmark.png" alt="Cadence for Cancer — Finding Endurance Together">
+    <p class="hero__sub">Endurance athletes racing to fund cancer research.</p>
+    <div class="cta">
+      <a class="btn btn--solid" href="#how">Race with us</a>
+      <a class="btn btn--line" href="https://instagram.com/cadenceforcancer" target="_blank" rel="noopener">Follow along</a>
+    </div>
+  </div>
+</div>
+
+<div class="band band--quote">
+  <img loading="lazy" decoding="async" src="images/hero-track.jpg" alt="Runner on a track at sunrise">
+  <div class="band__q"><p>Not one heroic sprint. Rhythm, sustained.</p></div>
+</div>
+
+<section id="why">
+  <p class="eyebrow rv">Why this exists</p>
+  <div class="measure">
+    <h2 class="rv">Some fights don't have a finish line.</h2>
+    <p class="lede rv">Cancer research runs on sustained funding. Not one headline gift, but steady support that arrives year after year so the work never has to stop.</p>
+    <p class="lede rv">Endurance sport is full of people who commit to hard things and bring entire communities along with them. Every start line is a room full of them.</p>
+    <p class="lede rv">We connect the two. That's the whole idea, and there's no limit to how far it goes.</p>
+  </div>
+</section>
+
+<section class="dark center">
+  <p class="eyebrow rv">Why cadence</p>
+  <div class="measure">
+    <h2 class="rv">Rhythm is the whole point.</h2>
+    <p class="lede rv" style="opacity:.87">Cadence is the number endurance athletes actually watch — pedal strokes, stride turnover, stroke rate. Not how hard you went once. How well you hold it.</p>
+  </div>
+  <div class="rhythm rv">
+    <div><span class="n">90</span><span class="l">rpm · bike</span></div>
+    <div><span class="n">175</span><span class="l">spm · run</span></div>
+    <div><span class="n">1:53</span><span class="l">/100m · swim</span></div>
+  </div>
+</section>
+
+<div class="gal">
+  <figure class="rv"><div class="ph"><img loading="lazy" decoding="async" src="images/swim.jpg" alt="Swimmer mid-stroke in a lap pool"></div>
+    <figcaption>Swim &middot; 1:53 / 100m</figcaption></figure>
+  <figure class="rv"><div class="ph"><img loading="lazy" decoding="async" src="images/bike.jpg" alt="Rider's view over the aerobars"></div>
+    <figcaption>Bike &middot; 90 rpm</figcaption></figure>
+  <figure class="rv"><div class="ph"><img loading="lazy" decoding="async" src="images/run.jpg" alt="Runner on a tree-lined road"></div>
+    <figcaption>Run &middot; 175 spm</figcaption></figure>
+</div>
+
+<section>
+  <p class="eyebrow rv">What we're building</p>
+  <div class="measure"><h2 class="rv">Four things, done properly.</h2></div>
+  <div class="build">
+    <div class="rv"><span class="k">01 / Community</span><h3>Athletes and supporters</h3>
+      <p>A group that trains together, races together, and points the same direction — whatever the distance.</p></div>
+    <div class="rv"><span class="k">02 / Events</span><h3>Moving with purpose</h3>
+      <p>Group rides, runs, and a presence at start lines, so training turns into something shared.</p></div>
+    <div class="rv"><span class="k">03 / Storytelling</span><h3>Journeys worth following</h3>
+      <p>Stories travel further than statistics. We tell them well, and we tell them honestly.</p></div>
+    <div class="rv"><span class="k">04 / Research</span><h3>Lasting impact</h3>
+      <p>Sustained support directed to cancer research institutions, year after year.</p></div>
+  </div>
+</section>
+
+<div class="band band--quote band--tall">
+  <img loading="lazy" decoding="async" src="images/coastline-bikes.jpg" alt="Two bikes resting against a guardrail above the coast">
+  <div class="band__q"><p>Nobody holds a rhythm alone.</p></div>
+</div>
+
+<section class="dark" id="how">
+  <p class="eyebrow rv">How it works</p>
+  <div class="measure"><h2 class="rv">Race under our name.</h2></div>
+  <div class="steps">
+    <div class="step rv"><span class="k">Step one</span><h3>Pick your race</h3>
+      <p>Anything from a 5K to an Ironman. Any distance, any sport, any pace.</p></div>
+    <div class="step rv"><span class="k">Step two</span><h3>Raise your hand</h3>
+      <p>Tell us you're in and we'll add you to the roster.</p></div>
+    <div class="step rv"><span class="k">Step three</span><h3>Reach further than you think</h3>
+      <p>Your page is open to anyone — the people who know you, and the thousands who don't. One story that travels can fund real research. There's no ceiling on this.</p></div>
+  </div>
+  <div class="cta left rv">
+    <a class="btn btn--solid" href="#athletes">Get on the roster</a>
+  </div>
+</section>
+
+<section id="athletes">
+  <p class="eyebrow rv">Our athletes</p>
+  <h2 class="rv" style="margin-top:.9rem">The start line.</h2>
+  <div class="filters rv" id="filters"></div>
+  <div class="roster rv" id="roster"></div>
+  <p class="rv" style="margin-top:2rem;font-weight:300;max-width:40ch;opacity:.72">
+    Every name here brings a network behind it. That's how this scales — one athlete at a time, each one reaching further than the last.</p>
+  <div class="oncourse rv">
+    <p class="eyebrow">On course</p>
+    <p>September 12, the Cadence for Cancer name goes racing for the first time — on the kit, on the start line, in Madison. After that, look for it everywhere.</p>
+  </div>
+</section>
+
+<section class="feature">
+  <div class="feature__img rv"><img loading="lazy" decoding="async" src="images/dock-sunrise.jpg" alt="Wetsuit, goggles, watch and swim buoy on a dock at sunrise"></div>
+  <div class="feature__txt">
+    <p class="eyebrow rv">The unseen work</p>
+    <h2 class="rv">Most of it happens where nobody's watching.</h2>
+    <p class="lede rv">Showing up on the days it isn't exciting is the whole discipline — in sport, and in a lab.</p>
+    <p class="lede rv">Breakthroughs make the news. The years of steady, funded work behind them don't. That's the part we're here to hold up.</p>
+  </div>
+</section>
+
+<section class="deep" id="money">
+  <p class="eyebrow rv">Where the money goes</p>
+  <div class="measure">
+    <h2 class="rv">Volunteer-run, by design.</h2>
+    <p class="lede rv" style="opacity:.87">Funds raised are directed to cancer research institutions. That's the entire purpose, and it's worth being plain about how it works.</p>
+  </div>
+  <div class="facts">
+    <div class="rv"><h3>Everyone volunteers</h3><p>Athletes race on their own time and directors serve without compensation. Nobody draws a salary here.</p></div>
+    <div class="rv"><h3>One destination</h3><p>Money raised is directed to cancer research institutions, selected by the board.</p></div>
+    <div class="rv"><h3>We never touch the money</h3><p>Supporters give through an athlete's fundraising page, so donations never pass through an individual.</p></div>
+  </div>
+</section>
+
+
+<section id="flow">
+  <p class="eyebrow rv">From start line to research</p>
+  <div class="measure"><h2 class="rv">How a dollar actually gets there.</h2></div>
+
+  <div class="flow">
+    <div class="flow__i rv">
+      <svg viewBox="0 0 40 40" stroke="#512E7E" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="24" r="12"/><path d="M20 24 L28 17"/><circle cx="20" cy="24" r="2.4"/><path d="M20 12 V6"/></svg>
+      <span class="flow__n">01</span><h3>An athlete commits</h3>
+      <p>They pick a race, join the roster, and put the name on the start line.</p>
+    </div>
+    <div class="flow__i rv">
+      <svg viewBox="0 0 40 40" stroke="#512E7E" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14h24v18H8z"/><path d="M8 20h24"/><path d="M20 26v4"/><path d="M14 8c3 0 6 2 6 6 0-4 3-6 6-6"/></svg>
+      <span class="flow__n">02</span><h3>Supporters give</h3>
+      <p>Donations go to that athlete's fundraising page — never through an individual's hands.</p>
+    </div>
+    <div class="flow__i rv">
+      <svg viewBox="0 0 40 40" stroke="#512E7E" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5l13 6v10c0 8-5.5 13-13 15C12.5 34 7 29 7 21V11z"/><path d="M14.5 20.5l4 4 7.5-8"/></svg>
+      <span class="flow__n">03</span><h3>The board reviews</h3>
+      <p>Recipients are selected by the board against published criteria — not chosen ad hoc.</p>
+    </div>
+    <div class="flow__i rv">
+      <svg viewBox="0 0 40 40" stroke="#512E7E" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="6.5"/><circle cx="20" cy="20" r="1.8"/><path d="M20 4v4M20 32v4M4 20h4M32 20h4"/><path d="M8.8 8.8l2.9 2.9M28.3 28.3l2.9 2.9M31.2 8.8l-2.9 2.9M11.7 28.3l-2.9 2.9"/></svg>
+      <span class="flow__n">04</span><h3>Research gets funded</h3>
+      <p>Funds are directed to accredited cancer research and treatment institutions.</p>
+    </div>
+  </div>
+
+  <div class="criteria rv">
+    <span>Accredited</span><span>Research &amp; treatment focused</span>
+    <span>Board reviewed</span><span>Published before transfer</span>
+  </div>
+
+  <div class="pledge rv">
+    <p class="eyebrow">Our commitment</p>
+    <p>We haven't named a recipient institution yet — and we won't claim one until it's real. Every organization we fund will be published here before a single dollar moves.</p>
+  </div>
+</section>
+
+<section class="dark" id="join">
+  <p class="eyebrow rv">Join</p>
+  <div class="measure">
+    <h2 class="rv">We're just getting warmed up.</h2>
+    <p class="lede rv" style="opacity:.85">New athletes, new start lines, new ground every week. Instagram is where it all happens — training, races, and the people showing up for it.</p>
+  </div>
+  <div class="cta left rv">
+    <a class="btn btn--solid" href="https://instagram.com/cadenceforcancer" target="_blank" rel="noopener">Follow @cadenceforcancer</a>
+  </div>
+  <div class="divider rv">
+    <p class="eyebrow">Or leave an email</p>
+    <p class="lede" style="opacity:.8;max-width:34ch">You'll hear from us when something real happens. The first one will be the day we can accept donations.</p>
+    <form class="jform" id="jf" action="" method="post" novalidate>
+      <label for="em" style="position:absolute;left:-9999px">Email</label>
+      <input type="email" id="em" name="email" placeholder="you@email.com" required>
+      <button class="btn btn--solid" type="submit">Notify me</button>
+    </form>
+    <p class="note" id="note">No newsletter. No spam.</p>
+  </div>
+</section>
+
+<footer>
+  <img class="flogo" src="images/logo.png" alt="Cadence for Cancer">
+  <p class="dis">Cadence for Cancer is not yet a registered nonprofit organization, does not yet hold 501(c)(3) tax-exempt status, and is not accepting donations at this time. Nothing on this site is a solicitation for charitable contributions.</p>
+  <div class="row">
+    <span>© 2026 Cadence for Cancer</span>
+    <span>team@cadenceforcancer.org</span>
+    <span>Finding Endurance Together</span>
+  </div>
+</footer>
+
+<script>
+/* ================= ATHLETES =================
+   Add someone by copying a block.
+   ageGroup : standard endurance bracket, e.g. "M20-24", "F45-49"
+   race/date: use null if they have no race scheduled yet
+   tags     : any of "survivor", "caregiver", "clinician", "memory"
+              ONLY with that athlete's written, opt-in consent.
+              "memory" = racing in memory of someone.
+              Filter buttons appear automatically for tags in use.
+   ============================================ */
+const TAGS = { survivor:"Survivor", caregiver:"Caregiver", clinician:"Healthcare worker", memory:"In memory" };
+
+const ATHLETES = [
+  { name:"Aidan Wilhelm",   ageGroup:"M20-24",
+    race:"IRONMAN 70.3 Wisconsin", place:"Madison, WI",
+    date:"2026-09-12T07:00:00-05:00", tags:[] },
+
+  { name:"Da Ming Zhang",   ageGroup:"M20-24",
+    race:"IRONMAN 70.3 Wisconsin", place:"Madison, WI",
+    date:"2026-09-12T07:00:00-05:00", tags:[] },
+
+  { name:"Michael Wilhelm", ageGroup:"M55-59",
+    race:null, place:"Named this in 2012", date:null, tags:[] }
+];
+/* ---- CONFIG: fill these in before launch ---- */
+const CONTACT        = "team@cadenceforcancer.org";
+const APPLY_URL      = "";   // Tally form link. Blank -> falls back to an email link.
+const EMAIL_ENDPOINT = "";   // Kit / MailerLite / Formspree form action URL.
+                             // Blank -> the email signup block is hidden entirely.
+const EMAIL_FIELD    = "email_address";  // Kit: email_address | Formspree: email
+                                         // MailerLite: fields[email]
+
+const roster  = document.getElementById('roster');
+const filters = document.getElementById('filters');
+const days = d => Math.max(0, Math.ceil((new Date(d) - Date.now())/864e5));
+const fmt  = d => new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+let active = 'all';
+
+function rowFor(a, i){
+  let cd;
+  if (!a.date){
+    cd = `<div class="ath__cd"><span class="v" style="font-size:.9rem">Race TBA</span><span class="k">&nbsp;</span></div>`;
+  } else if (days(a.date) > 0){
+    cd = `<div class="ath__cd"><span class="v">${days(a.date)}</span><span class="k">days out</span></div>`;
+  } else {
+    cd = `<div class="ath__cd"><span class="v" style="font-size:.95rem">Raced</span><span class="k">${fmt(a.date)}</span></div>`;
+  }
+  const meta = a.race ? `${a.race} &middot; ${a.place} &middot; ${fmt(a.date)}` : a.place;
+  const tags = (a.tags||[]).length
+    ? `<div class="tags">${a.tags.map(t=>`<span class="tag">${TAGS[t]||t}</span>`).join('')}</div>` : '';
+  return `<div class="ath">
+    <span class="ath__no">${String(i+1).padStart(2,'0')}</span>
+    <div><div class="ath__nm">${a.name}<span class="ath__age">${a.ageGroup||''}</span></div>
+      <div class="ath__mt">${meta}</div>${tags}</div>
+    ${cd}</div>`;
+}
+
+function render(){
+  const shown = ATHLETES
+    .map((a,i)=>({a,i}))
+    .filter(({a})=> active==='all' || (a.tags||[]).includes(active));
+  const empty = shown.length ? '' :
+    `<div class="ath ath--empty"><span class="ath__no">&mdash;</span>
+      <div><div class="ath__nm">Nobody here yet</div>
+        <div class="ath__mt">This is where they'll be</div></div></div>`;
+  roster.innerHTML = shown.map(({a,i})=>rowFor(a,i)).join('') + empty + `
+    <div class="ath ath--open">
+      <span class="ath__no">${String(ATHLETES.length+1).padStart(2,'0')}</span>
+      <div><div class="ath__nm">Open</div>
+        <div class="ath__mt">Any distance &middot; any sport &middot; any pace</div></div>
+      <a class="chip" href="#" id="apply">Tell us you're in &rarr;</a>
+    </div>`;
+  wireApply();
+}
+
+/* every filter is always shown; empty ones say so */
+filters.innerHTML = [['all','Everyone'], ...Object.keys(TAGS).map(t=>[t,TAGS[t]])]
+  .map(([k,label])=>`<button data-f="${k}" aria-pressed="${k==='all'}">${label}</button>`).join('');
+filters.addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  active = b.dataset.f;
+  filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', x===b));
+  render();
+});
+render();
+
+function wireApply(){
+  const ap = document.getElementById('apply');
+  if (!ap) return;
+  if (APPLY_URL){ ap.href = APPLY_URL; ap.target = "_blank"; ap.rel = "noopener"; }
+  else {  /* always works, even with nothing configured */
+    ap.href = 'mailto:' + CONTACT + '?subject=' +
+      encodeURIComponent('I want to race for Cadence for Cancer');
+  }
+}
+
+const hdr = document.getElementById('hdr');
+addEventListener('scroll', ()=>hdr.classList.toggle('stuck', scrollY > innerHeight*0.75), {passive:true});
+
+/* email signup — hidden entirely until an endpoint exists,
+   so a non-functional form is never shown to anyone */
+const emailBlock = document.querySelector('#join .divider');
+const f  = document.getElementById('jf');
+const nt = document.getElementById('note');
+
+if (!EMAIL_ENDPOINT){
+  if (emailBlock) emailBlock.remove();
+} else {
+  f.addEventListener('submit', async e=>{
+    e.preventDefault();
+    const em = document.getElementById('em');
+    if(!em.checkValidity()){ nt.textContent = 'Enter a valid email address.'; return; }
+    const btn = f.querySelector('button');
+    btn.disabled = true; btn.textContent = 'Sending';
+    try{
+      const body = new FormData();
+      body.append(EMAIL_FIELD, em.value);
+      const r = await fetch(EMAIL_ENDPOINT, {
+        method:'POST', body, headers:{ 'Accept':'application/json' } });
+      if(!r.ok) throw new Error(r.status);
+      f.innerHTML = '<p style="font-family:var(--mono);font-size:.85rem;color:var(--lilac)">You\'re on the list.</p>';
+      nt.textContent = 'Check your inbox — we sent a note to say hello.';
+    }catch(err){
+      btn.disabled = false; btn.textContent = 'Notify me';
+      nt.innerHTML = 'That didn\'t go through. Email us at <a href="mailto:'+CONTACT+'" style="color:var(--lilac)">'+CONTACT+'</a>.';
+    }
+  });
+}
+
+const io = new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{ el.style.transitionDelay=(i%4)*55+'ms'; io.observe(el); });
+</script>
+</body>
+</html>
